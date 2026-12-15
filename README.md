@@ -1,32 +1,33 @@
-[![Midnight Cutover • Enterprise SaaS implementation • Run the launch review](art/midnight.svg)](https://errusch.github.io/saas-implementation/)
+[![Midnight Cutover, an enterprise SaaS implementation](art/midnight.svg)](https://errusch.github.io/saas-implementation/)
 
-# Which desks should go live at midnight?
+# Moving three support teams to a cloud service desk
 
-A shipment request arrives at 23:50. Eight minutes later, another team takes over. The alert is due at 00:05. Milwaukee gets it at 00:13.
+I’d let Duluth switch over at midnight and keep Milwaukee and Detroit on email. All three teams have trained at least 95% of their agents, and 34 of the 36 tests passed. The two that failed would leave one team waiting on a critical alert and another missing open tickets.
 
-Harborline Freight is moving three Great Lakes support desks from shared inboxes to a cloud service desk. **34 of 36 tests pass.** One failure affects urgent shipments. The other leaves 28 open tickets behind.
+[Review the launch decision](https://errusch.github.io/saas-implementation/) · [Read the brief (PDF)](https://errusch.github.io/saas-implementation/brief.pdf) · [Download the workbook (Excel)](https://errusch.github.io/saas-implementation/implementation.xlsx)
 
-[Run the launch review](https://errusch.github.io/saas-implementation/) · [Read the three-page brief](https://errusch.github.io/saas-implementation/brief.pdf) · [Download the Excel workbook](https://errusch.github.io/saas-implementation/implementation.xlsx)
+## What went wrong in Milwaukee
 
-## My recommendation
+An agent gets a critical shipment request at 11:50 p.m. and transfers it to the next shift at 11:58. The supervisor has to get an alert if nobody acknowledges the request within 15 minutes. By the time the ticket changes hands, eight minutes have already gone by. The system gives the next shift another 15 minutes, so the alert goes out at 12:13 a.m.
 
-Pilot Duluth with its 60 agents. It has a complete match on 3,600 open tickets and all 12 tests pass. Keep Milwaukee and Detroit on email. This assumes each routing switch can be reversed independently. A shared failure stops the rollout at every desk.
+I’d [run the same test with and without the transfer](https://errusch.github.io/saas-implementation/#requirements/BR02). In both cases the supervisor responsible for the ticket should get one alert at 12:05 a.m.
 
-| Decision | Evidence |
-| --- | --- |
-| Can the next shift trust the timer? | [Follow BR02 through the transfer test](https://errusch.github.io/saas-implementation/#requirements/BR02) and compare it with the no-transfer control. |
-| Where did the 28 cases go? | [Inspect Detroit’s import](https://errusch.github.io/saas-implementation/#launch/D23), simulate a targeted replay and check the new totals. |
-| Who can stop the switch? | [Read the cutover runbook](https://errusch.github.io/saas-implementation/#rollout) for decision owners, fallback steps and escalation timing. |
-| Is local support ready to take over? | [Compare four weeks of adoption](https://errusch.github.io/saas-implementation/#adoption). All three desks hit their targets in week four. Only two have done it twice in a row. |
+## Where Detroit’s 28 tickets went
 
-## Try the decision in Excel
+All 28 had the same old terminal code, DT2. Once the migration team maps that code to Detroit, I’d [rerun just those 28 records](https://errusch.github.io/saas-implementation/#launch/D23) and check all 6,600 against the original list. If one ticket imports twice and another goes missing, the total still looks right. That’s why the check uses each ticket’s original ID.
 
-Open **Defects** and change the two gold cells from **Open** to **Verified**, one at a time. Check **UAT** and **Launch** after each change. The original observations stay in the workbook. The final delta check and sponsor approval are separate decisions.
+Duluth passed all 12 tests and accounted for all 3,600 tickets. I’d still want the terminal manager to sign off and the migration team to account for any changes since the last import before the sponsor approves the switch. The [cutover plan](https://errusch.github.io/saas-implementation/#rollout) assumes we can reverse each port separately. If the same problem affects all three, I’d stop the rollout.
 
-The website starts fresh on reload. Its decision download reflects the current selection. The workbook and [traceability matrix](docs/traceability.csv) start from the original case. The [weekly data](docs/adoption.csv) describes a separate scenario after both fixes.
+## How to check the results
 
-## About the case
+In the workbook, open **Defects** and change one gold cell at a time from Open to Verified. The UAT sheet keeps the original test results so you can compare them with the retest. The Launch sheet shows which desks qualify. The [traceability matrix](docs/traceability.csv) links each requirement to its acceptance criteria.
 
-Portfolio exercise by [Eric Rusch](https://github.com/errusch), created with AI assistance. Harborline Freight, its test executions, sign-offs and performance figures are fictional. The application uses synthetic data and runs entirely in the browser.
+The website starts over when you refresh it. Download your decision first if you want a copy. A fresh download of the workbook starts with both original failures.
 
-Open `docs/index.html` locally. Run `node --test` to verify the decision rules in [case.js](docs/case.js). With Python and XlsxWriter installed, `python3 analysis/workbook.py` regenerates the workbook and CSVs. The original [harbor illustration](art/illustrate.mjs) is drawn with SVG and supports reduced motion.
+The [adoption report](https://errusch.github.io/saas-implementation/#adoption) assumes all three teams eventually switched over. Detroit met every target in week four. I’d keep supporting that team for at least one more week because [the weekly numbers](docs/adoption.csv) show it missed all three targets the week before.
+
+## Running the project locally
+
+Open `docs/index.html` in a browser. Run `node --test` to check the rules in [case.js](docs/case.js). With Python and XlsxWriter installed, `python3 analysis/workbook.py` rebuilds the workbook and CSVs. The [harbor illustration](art/illustrate.mjs) uses SVG and respects your reduced motion setting.
+
+[Eric Rusch](https://github.com/errusch) created this example with AI assistance. Harborline Freight is fictional. All records, test results and sign-offs are simulated.

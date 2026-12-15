@@ -10,15 +10,15 @@ const requirements=[
  tests:[
  ['T01','Send a new message with a valid shipment ID.','Create one case with the original message ID and timestamp.'],
  ['T02','Replay the same message twice, then send a reply.','Keep one case, ignore both retries and append the reply once.']]},
- {id:'BR02',name:'Keep the original escalation clock',owner:'Duty supervisor',goal:'Escalate an unacknowledged critical case within 15 minutes, even across shift changes.',
+ {id:'BR02',name:'Keep the original escalation clock',owner:'Duty supervisor',goal:'The supervisor must get an alert within 15 minutes if nobody acknowledges a critical case, even if the shift changes.',
  story:'As the duty supervisor, I need an overdue alert on the original deadline so a transfer cannot hide an urgent request.',
  tests:[
  ['T03','Create a priority-one case at 23:50 UTC. Leave it unacknowledged.','At 00:05 UTC alert the on-call supervisor once.'],
- ['T04','Create the same case at 23:50, then transfer queues at 23:58.','Alert the receiving supervisor once at 00:05 UTC. The timer must not restart.']]},
+ ['T04','Create a critical case at 23:50 UTC and transfer it at 23:58 without acknowledging it.','Alert the receiving supervisor once at 00:05 UTC. The timer must not restart.']]},
  {id:'BR03',name:'Reconcile open tickets',owner:'Migration lead',goal:'Preserve every open case and its history at the correct terminal.',
  story:'As a migration lead, I need a one-to-one source ID match so I can account for every open ticket before cutover.',
  tests:[
- ['T05','Compare the open-case manifest with the target by source ID and port.','Every source ID maps to exactly one target at the right port. No orphan or duplicate IDs.'],
+ ['T05','Compare the open-case manifest with the target by source ID and port.','Each original ID appears exactly once at the correct port, and every imported ticket has a matching source ID.'],
  ['T06','Compare the latest note and attachment checksum on 20 matched cases per port.','All 20 samples retain their note, timestamp and checksum.']]},
  {id:'BR04',name:'Restrict queue access',owner:'Identity lead',goal:'Keep customer details inside the assigned desk.',
  story:'As a terminal manager, I need agents limited to their own queue while duty supervisors cover approved ports.',
@@ -38,13 +38,13 @@ const requirements=[
 ];
 const defects=[
  {id:'D17',port:'MKE',test:'T04',level:'P1',title:'A transfer resets the clock',owner:'Routing administrator',
- actual:'The receiving desk got the alert at 00:13 UTC. A 23:58 transfer restarted the 15-minute timer, delaying escalation by eight minutes.',
- fix:'Bind the deadline to the original receipt time. Transfer only the alert recipient. Replay the shift change and the no-transfer control.',
- proof:'T04 alerted Milwaukee once at 00:05 UTC. T03 also passed with no transfer. The duty supervisor signed off both traces.'},
+ actual:'The request came in at 23:50 UTC. When the agent transferred it at 23:58, the system restarted the 15-minute timer. The next supervisor got the alert at 00:13 instead of 00:05.',
+ fix:'Use the time the message arrived to set the deadline. When the ticket changes hands, change who gets the alert. Test the same request with and without a transfer.',
+ proof:'In T04, the Milwaukee supervisor got one alert at 00:05 UTC. The alert arrived at the same time without a transfer in T03. The duty supervisor approved both results.'},
  {id:'D23',port:'DET',test:'T05',level:'P2',title:'28 open cases are missing',owner:'Migration lead',
- actual:'The import matched 6,572 of 6,600 Detroit cases. All 28 exceptions used the retired terminal code DT2.',
- fix:'Map DT2 to Detroit, replay only the 28 exceptions using the original source IDs, then repeat the full match and attachment sample.',
- proof:'T05 matched 6,600 unique Detroit IDs with zero duplicates. T06 retained the latest notes and checksums on all 20 samples.'}
+ actual:'We matched 6,572 of Detroit’s 6,600 open tickets. The 28 we couldn’t find all had DT2, a terminal code Detroit had stopped using.',
+ fix:'Map DT2 to Detroit and import just those 28 tickets using their original IDs. Check all 6,600 IDs again and compare the notes and attachments on the sample.',
+ proof:'T05 matched 6,600 unique Detroit IDs without a duplicate. In T06, the latest notes and attachment checksums matched on all 20 tickets we sampled.'}
 ];
 const roles=[
  ['VP of service','Accountable sponsor','Approve scope, budget and the final go/no-go record.','Decision review and each launch gate'],
@@ -56,22 +56,22 @@ const roles=[
  ['Service analyst','Post-launch controls','Measure active use and service quality, then transfer ownership.','Weekly through week four']
 ];
 const phases=[
- ['W1','Discovery','Business analyst','Walk a late shipment through each inbox. Confirm the baseline, owners and escalation clock.','Sponsor approves six requirements and exclusions.'],
+ ['W1','Discovery','Business analyst','Ask each team to show how it handles a late shipment today, who takes over at shift change and when the supervisor gets involved.','Sponsor approves six requirements and exclusions.'],
  ['W2','Design','Platform lead','Map port codes, message IDs, queue roles and the daily export. Define one routing switch per port.','Desk leads approve both workflow maps.'],
  ['W3–4','Configure and rehearse','Integration lead','Connect email, SSO and alerting in a test tenant. Rehearse import, outage replay and reversal.','Freeze the test configuration and source manifest.'],
  ['W5','User acceptance','Business analyst','Run 12 scripts per port. Link defects to scripts, retain results and arrange role-based training.','Local leads record results and own failed tests.'],
- ['W6','Launch window','VP of service','Authorize each eligible desk separately. Keep held desks on email.','Pass every local gate and witness rollback rehearsal.'],
- ['W7–10','Stabilize and hand over','Service analyst','Review usage, timeliness and duplicate intake weekly. Coach lagging shifts.','Meet all three targets per port for two consecutive weeks.']
+ ['W6','Launch window','VP of service','Authorize each eligible desk separately. Teams that still have open issues keep using email.','The sponsor confirms that each desk met the launch criteria and demonstrated how to switch back.'],
+ ['W7–10','Stabilize and hand over','Service analyst','Review usage, timeliness and duplicate intake weekly. Work with supervisors on shifts that missed a target.','Meet all three targets per port for two consecutive weeks.']
 ];
 const cutover=[
  ['T−24h','Terminal managers','Confirm shift coverage, 95% training, signed UAT results and a staffed fallback inbox.'],
  ['T−30m','Migration lead','Freeze edits for selected desks. Buffer incoming messages and record the last source ID.'],
- ['T−10m','Business analyst','Reconcile the final delta by source ID. Remove any desk with a missing or duplicate case.'],
- ['00:00 UTC','Platform lead','After sponsor approval, switch selected desks only. Release the buffer once per message ID.'],
+ ['T−10m','Business analyst','Check each ticket that changed since the last import against its original ID. Delay the switch for any desk with a missing or duplicate ticket.'],
+ ['00:00 UTC','Platform lead','Switch only the desks the sponsor approved. Release each queued message once, using its ID to prevent duplicates.'],
  ['T+15m','Duty supervisors','Confirm a new case, a transfer alert and a denied cross-port request. Check source and target counts.'],
  ['T+60m','Incident lead','Review incident log, sign off stable desks and start the daily handoff.']
 ];
-const rollback='If a critical alert is late, access leaks or a source ID is missing or duplicated, stop the affected desk. The incident lead owns reversal. Disable its connector, freeze new writes, preserve the audit log and reconcile cloud-only changes by source ID. Restore inbox routing and replay held messages once. Verify counts and notify the sponsor within 30 minutes. Pause every desk if the failure is shared.';
+const rollback='The incident lead stops the switch if an alert for a critical case arrives late, someone can see a ticket without permission, or a ticket is missing or duplicated. Disable the connection for that desk and stop edits. Save the audit log and use the original IDs to reconcile changes made in the cloud. Restore email routing and process each waiting message once. Check the counts and notify the sponsor within 30 minutes. Pause every desk if they share the same problem.';
 const flows=[
  ['Today','Email arrives','Agent copies details to a spreadsheet','Supervisor checks the clock manually','Next shift searches threads and notes'],
  ['Proposed','Route by terminal and message ID','Create or update one case','Preserve the original deadline on transfer','Hand over an export with owner and due time']
