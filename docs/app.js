@@ -5,7 +5,7 @@ const pct=(v,places=1)=>(v*100).toFixed(places)+'%';
 const portName=id=>ports.find(p=>p.id===id).name;
 const ids=ports.map(p=>p.id);
 let selected=[...ids], fixed=[], week=4;
-const chip=(label,pass)=>'<span class="chip '+(pass?'pass':'')+'">'+(pass?'✓ ':'! ')+label+'</span>';
+const chip=(label,pass)=>'<span class="chip '+(pass?'pass':'')+'">'+label+'</span>';
 const byTest=d=>requirements.find(r=>r.tests.some(t=>t[0]===d.test));
 function recommendation(a){
  if(!a.selected.length)return 'Everyone stays on email until you select a desk for the rollout.';
@@ -18,7 +18,7 @@ function recommendation(a){
 function decision(){
  const a=assess(selected,fixed), n=a.selected.length,open=a.held.length;
  $('scope').textContent=n+' of 3 desks';
- $('decision').innerHTML='<div class="call '+(open||!n?'warn':'')+'"><b></b>'+a.decision+'</div><p>'+recommendation(a)+'</p><div class="figures"><div><strong>'+a.agents+'</strong>Agents in scope</div><div><strong>'+a.selected.reduce((t,p)=>t+p.passed,0)+'<small> / '+(n*tests.length)+'</small></strong>Tests passed</div></div>';
+ $('decision').innerHTML='<div class="call '+(open||!n?'warn':'')+'">'+a.decision+'</div><p>'+recommendation(a)+'</p><div class="figures"><div><strong>'+a.agents+'</strong>Agents in scope</div><div><strong>'+a.selected.reduce((t,p)=>t+p.passed,0)+'<small> / '+(n*tests.length)+'</small></strong>Tests passed</div></div>';
  $('pilot').disabled=ports.every(p=>selected.includes(p.id)===readiness(p,fixed).ready);
 }
 function deskCards(){
@@ -36,11 +36,11 @@ $('pilot').onclick=()=>{selected=ports.filter(p=>readiness(p,fixed).ready).map(p
 function defectLog(){
  $('faults').innerHTML=defects.map(d=>{
   const ok=fixed.includes(d.id);
-  return `<article class="sheet defect"><div class="row"><span class="eyebrow">${d.id} · ${portName(d.port)}</span>${chip(ok?'Retested':d.level+' open',ok)}</div>
-  <h3>${d.title}</h3><p>${d.actual}</p><a href="#requirements/${byTest(d).id}">${byTest(d).id} → ${d.test} · Inspect test</a>
+  return `<article class="sheet defect"><div class="row"><span class="ref">${portName(d.port)} (${d.id})</span>${chip(ok?'Retested':d.level+' open',ok)}</div>
+  <h3>${d.title}</h3><p>${d.actual}</p><a href="#requirements/${byTest(d).id}">Inspect test ${d.test} for ${byTest(d).id}</a>
   <div class="action"><b>${d.owner}</b><p>${d.fix}</p></div>
   ${ok?'<div class="proof">'+d.proof+'</div>':''}
-  <button class="${ok?'bare':'secondary'}" data-fix="${d.id}">${ok?'Undo simulated retest':'Apply fix &amp; retest →'}</button></article>`
+  <button class="${ok?'bare':'secondary'}" data-fix="${d.id}">${ok?'Undo simulated retest':'Apply fix and retest'}</button></article>`
  }).join('');
 }
 $('faults').onclick=e=>{
@@ -55,28 +55,28 @@ $('back').onclick=()=>window.scrollTo(0,0);
 $('reset').onclick=()=>{selected=[...ids];fixed=[];$('outcome').textContent='';deskCards();defectLog();matrix()};
 $('memo').onclick=()=>{
  const a=assess(selected,fixed);
- const content=['MIDNIGHT CUTOVER   /   Harborline Freight','Eric Rusch prepared this example with simulated data. The sponsor still needs to approve any switch.','',a.decision.toUpperCase()+'   /   '+a.agents+' agents',recommendation(a),'',
+ const content=['Harborline Freight launch decision','Eric Rusch prepared this example with simulated data. The sponsor still needs to approve any switch.','',a.decision.toUpperCase()+' for '+a.agents+' agents',recommendation(a),'',
  ...ports.map(port=>{
   const p=readiness(port,fixed);
-  return p.name+' · '+(selected.includes(p.id)?'In scope':'Excluded')+' · '+p.passed+'/12 tests · '+p.matched+'/'+p.tickets+' tickets · '+pct(p.trainedRate)+' trained · '+(p.ready?'Ready':p.issues.map(i=>i.id).join(', '));
- }), '',...defects.map(d=>d.id+' · '+(fixed.includes(d.id)?d.proof:d.actual+' '+d.fix)),'','The VP of service makes the final decision after each terminal manager signs off and the migration team accounts for changes since the last import.',rollback].join('\n');
+  return p.name+' ('+(selected.includes(p.id)?'included':'excluded')+')\n'+p.passed+' of 12 tests passed. '+fmt(p.matched)+' of '+fmt(p.tickets)+' tickets matched. '+pct(p.trainedRate)+' of staff trained. '+(p.ready?'Ready.':'Open issues include '+p.issues.map(i=>i.id).join(', ')+'.');
+ }), '',...defects.map(d=>d.id+'  '+(fixed.includes(d.id)?d.proof:d.actual+' '+d.fix)),'','The VP of service makes the final decision after each terminal manager signs off and the migration team accounts for changes since the last import.',rollback].join('\n');
  const aLink=document.createElement('a');aLink.href=URL.createObjectURL(new Blob([content],{type:'text/plain'}));aLink.download='harborline-decision.txt';aLink.click();setTimeout(()=>URL.revokeObjectURL(aLink.href),1000);
 };
 for(const id of ['siteFilter','adoptFilter'])for(const p of ports)$(id).add(new Option(p.name,p.id));
-$('maps').innerHTML=flows.map((a,i)=>'<div class="lane '+(i?'future':'')+'"><b>'+a[0]+'</b>'+a.slice(1).map((s,i)=>'<div><small>0'+(i+1)+'</small>'+s+'</div>').join('')+'</div>').join('')+'<p class="inset">If the connection goes down, the system holds each message and alerts operations. When service resumes, it processes each message ID once. BR05 covers that test.</p>';
+$('maps').innerHTML=flows.map((a,i)=>'<div class="lane '+(i?'future':'')+'"><b>'+a[0]+'</b>'+a.slice(1).map((s,i)=>'<div><small>Step '+(i+1)+'</small>'+s+'</div>').join('')+'</div>').join('')+'<p class="inset">If the connection goes down, the system holds each message and alerts operations. When service resumes, it processes each message ID once. BR05 covers that test.</p>';
 function matrix(){
  const scope=ports.filter(p=>$('siteFilter').value==='ALL'||$('siteFilter').value===p.id);
  $('results').innerHTML=requirements.map(r=>{
   const ds=defects.filter(d=>byTest(d)===r&&scope.some(p=>p.id===d.port)&&!fixed.includes(d.id));
-  return `<details id="${r.id}" class="sheet"><summary><span class="eyebrow">${r.id}</span><b>${r.name}</b>${chip(ds.length?'Failed':'Passed',!ds.length)}</summary><div class="trace"><h4>${r.owner} · ${r.goal}</h4><p>${r.story}</p>
-  ${r.tests.map(([id,action,expected])=>`<div class="test"><b>${id} · ${action}</b><p>Expected · ${expected}</p>${scope.map(p=>{
+  return `<details id="${r.id}" class="sheet"><summary><span class="ref">${r.id}</span><b>${r.name}</b>${chip(ds.length?'Failed':'Passed',!ds.length)}</summary><div class="trace"><h4>${r.goal}</h4><p>Owner &nbsp; ${r.owner}</p><p>${r.story}</p>
+  ${r.tests.map(([id,action,expected])=>`<div class="test"><b>${id} &nbsp; ${action}</b><p><strong>Expected result</strong><br>${expected}</p>${scope.map(p=>{
    const d=defects.find(d=>d.test===id&&d.port===p.id);
-   return d?'<p class="proof '+(fixed.includes(d.id)?'':'bad')+'"><b>'+p.name+' · '+d.id+'</b> '+(fixed.includes(d.id)?d.proof:d.actual)+' <a href="#launch/'+d.id+'">Defect log ↗</a></p>':'<span class="mini">'+p.name+' ✓</span>'
+   return d?'<p class="proof '+(fixed.includes(d.id)?'':'bad')+'"><b>'+p.name+' ('+d.id+')'+'</b> '+(fixed.includes(d.id)?d.proof:d.actual)+' <a href="#launch/'+d.id+'">View defect</a></p>':'<span class="mini">'+p.name+' passed</span>'
   }).join('')}</div>`).join('')}</div></details>`
  }).join('');
 }
 $('siteFilter').onchange=matrix;
-function rows(lines){return lines.map(([tag,title,desc,exit,gate])=>'<div class="line"><b>'+tag+'</b><div><h4>'+title+'</h4><p>'+(gate?'<b>'+desc+'</b> · '+exit:desc)+'</p>'+(exit?'<small>'+(gate||exit)+'</small>':'')+'</div></div>').join('')}
+function rows(lines){return lines.map(([tag,title,desc,exit,gate])=>'<div class="line"><b>'+tag+'</b><div><h4>'+title+'</h4><p>'+(gate?'<b>'+desc+'</b> '+exit:desc)+'</p>'+(exit?'<small>'+(gate||exit)+'</small>':'')+'</div></div>').join('')}
 $('timeline').innerHTML+=rows(phases);$('owners').innerHTML=rows(roles);$('steps').innerHTML=rows(cutover);$('fallback').textContent=rollback;
 function adoption(){
  const id=$('adoptFilter').value, data=weekly(id,week);

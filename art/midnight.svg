@@ -1177,12 +1177,4 @@
 <path d="M840 413L852 417" fill="none" stroke="#4f8ba2" stroke-width="3" />
 <rect x="0" y="0" width="1440" height="480" fill="url(#dots)" />
 <rect x="0" y="0" width="1440" height="480" fill="url(#veil)" />
-<g font-family="Arial,Helvetica,sans-serif">
-<text x="52" y="78" font-family="Courier New,monospace" fill="#54efd3" letter-spacing="3" font-size="25" font-weight="700" >02   /   ENTERPRISE SAAS</text>
-<text x="45" y="205" font-family="Georgia,serif" fill="#fff5dc" letter-spacing="-7" font-size="128" font-weight="700" font-style="italic">Midnight</text>
-<text x="41" y="320" font-family="Arial,Helvetica,sans-serif" fill="#fff5dc" letter-spacing="-7" font-size="136" font-weight="700" >Cutover</text>
-<rect x="53" y="374" width="351" height="64" fill="#54efd3" rx="3" />
-<text x="77" y="415" font-family="Arial,Helvetica,sans-serif" fill="#05162a" letter-spacing="0" font-size="24" font-weight="700" >Run the launch review</text>
-<path d="M346 405h35m-14-14 14 14-14 14" fill="none" stroke="#05162a" stroke-width="4" />
-</g>
 </svg>

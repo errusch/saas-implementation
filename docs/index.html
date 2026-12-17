@@ -10,51 +10,51 @@
 <div class="wrap top"><a class="brand" href="#launch"><img src="light.svg" width="34" height="37" alt="">Harborline <span>Freight</span></a>
 <div class="downloads"><a href="implementation.xlsx" download>Workbook <small>XLSX</small></a><a class="pdf" href="brief.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Project brief <small>PDF</small></a></div></div>
 <div class="wrap hero">
-<div class="kicker">Eric Rusch &nbsp; / &nbsp; Enterprise SaaS case study</div>
-<h1><em>Midnight</em> Cutover</h1>
-<p>Harborline plans to move 15,000 open tickets from three shared inboxes to a cloud service desk at midnight.</p>
+
+<h1>Midnight Cutover</h1>
+<p>At midnight UTC, three support teams plan to move 15,000 open tickets from email to a shared service desk.</p>
 </div></header>
 <nav aria-label="Implementation stages"><div class="wrap tabs">
-<a href="#launch"><i>01</i>Launch review</a>
-<a href="#requirements"><i>02</i>Requirements <span>&amp; UAT</span></a>
-<a href="#rollout"><i>03</i>Rollout plan</a>
-<a href="#adoption"><i>04</i>Adoption</a>
+<a href="#launch">Launch review</a>
+<a href="#requirements">Requirements <span>&amp; UAT</span></a>
+<a href="#rollout">Rollout plan</a>
+<a href="#adoption">Adoption</a>
 </div></nav>
 <main class="wrap" id="content" tabindex="-1">
 <noscript>Use the project brief and workbook above for the complete case, or enable JavaScript to explore the interactive launch review.</noscript>
 <section id="launch">
-<div class="pageHead"><div><div class="eyebrow">Launch window &nbsp; / &nbsp; 00:00 UTC</div><h2>Which desks should go live?</h2></div><button class="bare" id="reset">↺ &nbsp;Reset simulation</button></div>
+<div class="pageHead"><div><h2>Who can switch tonight?</h2></div><button class="bare" id="reset">Reset simulation</button></div>
 <div class="split">
-<div class="ports"><div class="row intro"><strong>Choose your rollout</strong><button id="pilot" class="bare">Select ready desks</button></div>
+<div class="ports"><div class="row intro"><strong>Teams in this simulation</strong><button id="pilot" class="bare">Select eligible teams</button></div>
 <div id="sites"></div>
-<div class="rules">Each team has to pass all 12 tests and account for every open ticket. At least 95% of the team must finish training before the switch, and any open P1 or P2 issue puts that desk on hold.</div>
+<div class="rules">Each team needs 12 passing tests, a match for every open ticket and at least 95% of its staff trained. An open P1 or P2 issue blocks the switch.</div>
 </div>
-<aside class="verdict"><div class="row"><span class="kicker">Decision record</span><span class="status" id="scope"></span></div><div aria-live="polite" id="decision"></div><button id="memo" class="cta">Download decision <span>↓</span></button></aside>
+<aside class="verdict"><div class="row"><span class="kicker">Launch decision</span><span class="status" id="scope"></span></div><div aria-live="polite" id="decision"></div><button id="memo" class="cta">Download decision</button></aside>
 </div>
-<div class="pageHead"><div><div class="eyebrow">Defect log</div><h2>Why two tests failed</h2></div><a href="#requirements">See all 36 tests →</a></div>
-<p class="lead">Milwaukee’s issue came up at shift change. Detroit’s showed up when we compared ticket IDs. You can try each fix below and see how it affects the rollout.</p>
+<div class="pageHead"><div><h2>Why two tests failed</h2></div><a href="#requirements">See all 36 tests</a></div>
+<p class="lead">Milwaukee’s alert went off eight minutes late. Detroit’s import skipped 28 open tickets. Retest either fix to see which teams can switch.</p>
 <div id="faults" class="pair"></div>
 </section>
 <section id="requirements" hidden>
-<div class="pageHead"><div><div class="eyebrow">Traceability &nbsp; / &nbsp; 6 requirements</div><h2>How the next shift picks up a ticket</h2></div><a href="traceability.csv" download>Download matrix ↓</a></div>
+<div class="pageHead"><div><h2>How the next shift picks up a ticket</h2></div><a href="traceability.csv" download>Download matrix</a></div>
 <p class="lead">If a customer has already waited eight minutes for a response, switching shifts shouldn’t start the clock over. That’s the handoff we’re testing at each port.</p>
 <div id="maps" class="sheet"></div>
 <div class="pageHead"><h3>Acceptance evidence</h3><label>Desk &nbsp;<select id="siteFilter"><option value="ALL">All ports</option></select></label></div>
 <div id="results"></div>
 </section>
 <section id="rollout" hidden>
-<div class="pageHead"><div><div class="eyebrow">Delivery &nbsp; / &nbsp; 10 weeks</div><h2>From shared inbox to cloud desk</h2></div><a href="implementation.xlsx" download>Implementation workbook ↓</a></div>
+<div class="pageHead"><div><h2>The ten-week rollout</h2></div><a href="implementation.xlsx" download>Implementation workbook</a></div>
 <p class="lead">I’d move the three support inboxes and all open tickets. Agents could still look up closed tickets, but they couldn’t edit them. Billing, phone service and shipment tracking would stay where they are.</p>
 <div class="sheet"><h3>Implementation timeline</h3><div id="timeline"></div></div>
 <div class="pageHead"><h2>Who signs off?</h2></div><div id="owners" class="sheet"></div>
 <div class="pageHead"><h2>Cutover runbook</h2></div><div class="sheet"><div id="steps"></div><div class="inset"><h3>Rollback criteria</h3><p id="fallback"></p></div></div>
 </section>
 <section id="adoption" hidden>
-<div class="pageHead"><div><div class="eyebrow">After launch &nbsp; / &nbsp; Simulated follow-up</div><h2>Can the project team step back?</h2></div><label>Desk &nbsp;<select id="adoptFilter"><option value="ALL">All ports</option></select></label></div>
+<div class="pageHead"><div><h2>Can the project team step back?</h2></div><label>Desk &nbsp;<select id="adoptFilter"><option value="ALL">All ports</option></select></label></div>
 <p class="lead">For this example, assume both fixes worked and all three desks switched over. I’d keep working with each team until it meets all three targets for two weeks in a row.</p>
 <div class="sheet"><div class="row selectable"><h3>Weekly performance</h3><div id="weeks" role="group" aria-label="Reporting week"></div></div><div id="kpis"></div><div id="trend"></div></div>
-<div class="pageHead"><h3>Handoff review</h3><a href="adoption.csv" download>Download data ↓</a></div><div id="hand" aria-live="polite"></div>
+<div class="pageHead"><h3>Handoff review</h3><a href="adoption.csv" download>Download data</a></div><div id="hand" aria-live="polite"></div>
 </section>
 </main>
-<footer class="wrap"><span>Harborline Freight is fictional. All figures are simulated.</span><a href="https://github.com/errusch/saas-implementation">Eric Rusch &nbsp; / &nbsp; Project files ↗</a></footer>
+<footer class="wrap"><span>Harborline Freight is fictional. All figures are simulated.</span><a href="https://github.com/errusch/saas-implementation">Project files by Eric Rusch</a></footer>
 </body></html>

@@ -150,12 +150,4 @@ for(let i=0;i<7;i++){
 }
 rect(0,0,1440,480,'url(#dots)');rect(0,0,1440,480,'url(#veil)')
 fs.writeFileSync('docs/harbor.svg',s+'</svg>')
-add('<g font-family="Arial,Helvetica,sans-serif">')
-label(52,78,'02   /   ENTERPRISE SAAS',25,teal,3,700,mono)
-label(45,205,'Midnight',128,'#fff5dc',-7,700,'Georgia,serif','font-style="italic"')
-label(41,320,'Cutover',136,'#fff5dc',-7,700)
-rect(53,374,351,64,teal,3)
-label(77,415,'Run the launch review',24,ink,0)
-path('M346 405h35m-14-14 14 14-14 14','none',ink,4)
-end()
-fs.writeFileSync('art/midnight.svg',s+'</svg>')
+fs.writeFileSync('art/midnight.svg', s + '</svg>')

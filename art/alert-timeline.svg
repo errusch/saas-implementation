@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 174" role="img" aria-labelledby="title desc">
+<title id="title">The transfer reset the ticket’s deadline</title>
+<desc id="desc">The ticket arrived at 23:50 UTC and changed hands at 23:58. The alert was due at 00:05 and arrived at 00:13, eight minutes late.</desc>
+<rect width="760" height="174" fill="#f1f6f8"/>
+<g font-family="system-ui, sans-serif" fill="#102e43">
+<path d="M55 85H478" fill="none" stroke="#075e60" stroke-width="5"/>
+<path d="M478 85H703" fill="none" stroke="#a44121" stroke-width="5" stroke-dasharray="9 6"/>
+<g fill="#075e60"><circle cx="55" cy="85" r="8"/><circle cx="280" cy="85" r="8"/><circle cx="478" cy="85" r="8"/></g>
+<circle cx="703" cy="85" r="8" fill="#a44121"/>
+<g font-size="24" font-weight="650" text-anchor="middle">
+<text x="55" y="59">23:50</text><text x="280" y="59">23:58</text><text x="478" y="59">00:05</text><text x="703" y="59" fill="#973814">00:13</text>
+</g>
+<g font-size="20">
+<text x="21" y="124">Ticket opened</text><text x="280" y="124" text-anchor="middle">Shift change</text><text x="478" y="124" text-anchor="middle">Alert due</text><text x="739" y="124" text-anchor="end" fill="#973814" font-weight="600">Alert sent</text>
+</g>
+<text x="22" y="155" font-size="15" fill="#3c5968">All times UTC</text>
+</g></svg>
