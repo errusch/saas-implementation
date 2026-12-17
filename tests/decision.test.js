@@ -43,3 +43,20 @@ test('each desk requires two consecutive qualifying weeks',()=>{
  assert.deepEqual(all.map(id=>handover(id,4)),[true,true,false]);
  assert.ok(all.every(id=>!handover(id,1)));
 });
+
+test('the escalation replay crosses midnight, keeps the original deadline on retest and sends once',()=>{
+ const {escalation}=require('../docs/case.js');
+ assert.equal(escalation(0).time,'23:50');
+ assert.equal(escalation(7).transferred,false);
+ assert.equal(escalation(8).time,'23:58');
+ assert.equal(escalation(8).due,'00:13');
+ assert.equal(escalation(8,true).due,'00:05');
+ assert.equal(escalation(10,true).time,'00:00');
+ assert.ok(escalation(15).overdue);
+ for(const repaired of [true,false]){
+  const series=Array.from({length:24},(_,i)=>escalation(i,repaired));
+  assert.deepEqual(series.filter((s,i)=>s.sent&&!series[i-1].sent).map(s=>s.time),[repaired?'00:05':'00:13']);
+  assert.equal(series[23].late,repaired?0:8);
+  assert.equal(series[23].overdue,false);
+ }
+});

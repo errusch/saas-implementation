@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             id="HarborlineRules" name="Harborline launch review" namespace="http://camunda.org/schema/1.0/dmn">
+  <decision id="launchDecision" name="Which desks can switch tonight?">
+    <description>Count the selected desks. Set blocked to true if any selected desk fails its readiness check. An empty selection takes precedence. Other counts have no match. Handoff uses a separate two-week measure.</description>
+    <decisionTable id="LaunchTable" hitPolicy="UNIQUE">
+      <input id="Count" label="Desks selected">
+        <inputExpression id="CountValue" typeRef="number"><text>selectedCount</text></inputExpression>
+      </input>
+      <input id="Blocked" label="Any selected desk blocked?">
+        <inputExpression id="BlockedValue" typeRef="boolean"><text>blocked</text></inputExpression>
+      </input>
+      <output id="Outcome" label="Launch decision" name="outcome" typeRef="string"/>
+      <rule id="NoneSelected">
+        <inputEntry id="Count0"><text>0</text></inputEntry>
+        <inputEntry id="AnyState"><text>-</text></inputEntry>
+        <outputEntry id="Result0"><text>"Defer"</text></outputEntry>
+      </rule>
+      <rule id="ResolveBlocker">
+        <inputEntry id="AnyDesk"><text>1,2,3</text></inputEntry>
+        <inputEntry id="HasBlocker"><text>true</text></inputEntry>
+        <outputEntry id="Block"><text>"Hold"</text></outputEntry>
+      </rule>
+      <rule id="SubsetReady">
+        <inputEntry id="Subset"><text>1,2</text></inputEntry>
+        <inputEntry id="SubsetClear"><text>false</text></inputEntry>
+        <outputEntry id="Partial"><text>"Phased launch"</text></outputEntry>
+      </rule>
+      <rule id="AllReady">
+        <inputEntry id="AllDesks"><text>3</text></inputEntry>
+        <inputEntry id="AllClear"><text>false</text></inputEntry>
+        <outputEntry id="Full"><text>"Full launch"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

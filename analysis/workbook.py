@@ -5,18 +5,18 @@ data=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify
 ports, defects, reqs = [data[k] for k in ['ports','defects','requirements']]
 wb=xw.Workbook('docs/implementation.xlsx')
 wb.set_properties({'title':'Midnight Cutover | Harborline Freight','author':'Eric Rusch','comments':'Fictional enterprise rollout. All figures are synthetic.'})
-def fmt(bg,color='#102840',size=11,bold=False,**opts):
+def fmt(bg,color='#111E22',size=11,bold=False,**opts):
     return wb.add_format({'font_name':'Calibri','font_size':size,'bold':bold,'bg_color':bg,'font_color':color,'valign':'vcenter','text_wrap':True,'indent':1,**opts})
-navy='#071B33'
-green='#076960'
-title=fmt(navy,'#FFF7DE',18,True)
-hint=fmt('#DCF5EF','#0E514D',11)
-head=fmt('#123C51','white',11,True)
+navy='#111E22'
+green='#16604B'
+title=fmt(navy,'#FFCA63',18,True)
+hint=fmt('#EBF2F0','#0E514D',11)
+head=fmt('#243A3D','white',11,True)
 pick=fmt('#FFF2CB','#674600',11,True)
 bad=fmt('#FFE2D6','#992805',11,True)
-good=fmt('#DBF9EA',green,11,True)
+good=fmt('#E1F6EC',green,11,True)
 formats=[]
-for bg in ['#FFFFFF','#F1F6F7']:
+for bg in ['#FFFFFF','#F0F5F3']:
     formats.append([fmt(bg),fmt(bg,green,11,True),fmt(bg,green,11,True,num_format='0.00%'),fmt(bg,num_format='#,##0')])
 def table(name,description,tip,headers,widths,items,number=(),percent=(),editable=(),freeze=1,export=None):
     sh=wb.add_worksheet(name)

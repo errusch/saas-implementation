@@ -107,3 +107,17 @@ function handover(id,week){
  return week>=2 && ports.filter(p=>id==='ALL'||id===p.id).every(p=>weekly(p.id,week).pass&&weekly(p.id,week-1).pass);
 }
 if(typeof module!=='undefined')module.exports={ports,requirements,tests,defects,roles,phases,cutover,rollback,flows,usage,readiness,assess,weekly,handover};
+
+// Minutes from receipt at 23:50 UTC. The replay describes the recorded test;
+// moving its cursor never changes the launch decision.
+function escalation(elapsed, repaired=false) {
+ const stamp=minutes=>new Date(Date.UTC(2000,0,1,23,50+minutes)).toISOString().slice(11,16);
+ const transferred=elapsed>=8;
+ const trigger=transferred&&!repaired?23:15;
+ return {
+  time:stamp(elapsed), transferred, due:stamp(trigger),
+  sent:elapsed>=trigger, overdue:elapsed>=15&&elapsed<trigger,
+  late:Math.max(0, Math.min(elapsed,trigger)-15)
+ };
+}
+if(typeof module!=='undefined')module.exports.escalation=escalation;

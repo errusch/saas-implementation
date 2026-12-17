@@ -6,40 +6,41 @@
 <script defer src="case.js"></script><script defer src="app.js"></script>
 </head><body>
 <a href="#content" class="skip">Skip to review</a>
-<header>
-<div class="wrap top"><a class="brand" href="#launch"><img src="light.svg" width="34" height="37" alt="">Harborline <span>Freight</span></a>
-<div class="downloads"><a href="implementation.xlsx" download>Workbook <small>XLSX</small></a><a class="pdf" href="brief.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Project brief <small>PDF</small></a></div></div>
-<div class="wrap hero">
-
+<header class="wrap">
+<div class="mast">
+<a class="brand" href="#launch"><img src="light.svg" width="35" height="40" alt="">Harborline Freight</a>
 <h1>Midnight Cutover</h1>
-<p>At midnight UTC, three support teams plan to move 15,000 open tickets from email to a shared service desk.</p>
-</div></header>
+<span class="sim">Rollout simulation</span>
+<div class="downloads"><a href="implementation.xlsx" download>Workbook <small>XLSX</small></a><a href="brief.pdf" download>Project brief <small>PDF</small></a></div>
+</div>
+</header>
 <nav aria-label="Implementation stages"><div class="wrap tabs">
-<a href="#launch">Launch review</a>
-<a href="#requirements">Requirements <span>&amp; UAT</span></a>
-<a href="#rollout">Rollout plan</a>
+<a href="#launch">Shift log</a>
+<a href="#requirements"><span>Requirements &amp; </span>UAT</a>
+<a href="#rollout">Rollout<span> plan</span></a>
 <a href="#adoption">Adoption</a>
 </div></nav>
 <main class="wrap" id="content" tabindex="-1">
 <noscript>Use the project brief and workbook above for the complete case, or enable JavaScript to explore the interactive launch review.</noscript>
 <section id="launch">
-<div class="pageHead"><div><h2>Who can switch tonight?</h2></div><button class="bare" id="reset">Reset simulation</button></div>
-<div class="split">
-<div class="ports"><div class="row intro"><strong>Teams in this simulation</strong><button id="pilot" class="bare">Select eligible teams</button></div>
-<div id="sites"></div>
-<div class="rules">Each team needs 12 passing tests, a match for every open ticket and at least 95% of its staff trained. An open P1 or P2 issue blocks the switch.</div>
+<div class="pageHead"><h2>Who can switch at midnight?</h2></div>
+<p class="lead">Three support desks plan to move 15,000 open tickets from email to a shared service desk at 00:00 UTC.</p>
+<div class="verdict">
+<div aria-live="polite" id="decision"></div>
+<div class="decisionActions"><button id="memo" class="bare">Download decision</button><button class="bare" id="reset">Reset simulation</button></div>
 </div>
-<aside class="verdict"><div class="row"><span class="kicker">Launch decision</span><span class="status" id="scope"></span></div><div aria-live="polite" id="decision"></div><button id="memo" class="cta">Download decision</button></aside>
-</div>
-<div class="pageHead"><div><h2>Why two tests failed</h2></div><a href="#requirements">See all 36 tests</a></div>
-<p class="lead">Milwaukee’s alert went off eight minutes late. Detroit’s import skipped 28 open tickets. Retest either fix to see which teams can switch.</p>
-<div id="faults" class="pair"></div>
+<div class="row intro"><h3>Launch roster <span id="scope"></span></h3><button id="pilot" class="cta">Select eligible teams</button></div>
+<div class="colhead" aria-hidden="true"><span>Include desk</span><span>Staff trained</span><span>Tickets matched</span><span>Tests passed</span><span>Shift notes</span></div>
+<div id="sites" role="group" aria-label="Include desks in the rollout"></div>
+<p class="rules">Each desk needs 12 passing tests, a match for every open ticket and at least 95% of its staff trained. An open P1 or P2 issue blocks the switch.</p>
+<div class="pageHead"><h2 class="logTitle">Incident log</h2><a href="#requirements">See all 36 tests</a></div>
+<div id="faults"></div>
 </section>
 <section id="requirements" hidden>
 <div class="pageHead"><div><h2>How the next shift picks up a ticket</h2></div><a href="traceability.csv" download>Download matrix</a></div>
 <p class="lead">If a customer has already waited eight minutes for a response, switching shifts shouldn’t start the clock over. That’s the handoff we’re testing at each port.</p>
 <div id="maps" class="sheet"></div>
-<div class="pageHead"><h3>Acceptance evidence</h3><label>Desk &nbsp;<select id="siteFilter"><option value="ALL">All ports</option></select></label></div>
+<div class="pageHead"><h3>Acceptance evidence</h3><label>Desk <select name="tests" id="siteFilter"><option value="ALL">All ports</option></select></label></div>
 <div id="results"></div>
 </section>
 <section id="rollout" hidden>
@@ -50,11 +51,11 @@
 <div class="pageHead"><h2>Cutover runbook</h2></div><div class="sheet"><div id="steps"></div><div class="inset"><h3>Rollback criteria</h3><p id="fallback"></p></div></div>
 </section>
 <section id="adoption" hidden>
-<div class="pageHead"><div><h2>Can the project team step back?</h2></div><label>Desk &nbsp;<select id="adoptFilter"><option value="ALL">All ports</option></select></label></div>
+<div class="pageHead"><div><h2>Can the project team step back?</h2></div><label>Desk <select name="adoption" id="adoptFilter"><option value="ALL">All ports</option></select></label></div>
 <p class="lead">For this example, assume both fixes worked and all three desks switched over. I’d keep working with each team until it meets all three targets for two weeks in a row.</p>
 <div class="sheet"><div class="row selectable"><h3>Weekly performance</h3><div id="weeks" role="group" aria-label="Reporting week"></div></div><div id="kpis"></div><div id="trend"></div></div>
 <div class="pageHead"><h3>Handoff review</h3><a href="adoption.csv" download>Download data</a></div><div id="hand" aria-live="polite"></div>
 </section>
 </main>
-<footer class="wrap"><span>Harborline Freight is fictional. All figures are simulated.</span><a href="https://github.com/errusch/saas-implementation">Project files by Eric Rusch</a></footer>
+<footer class="wrap"><span>Harborline Freight is fictional. Eric Rusch created this simulation with AI assistance.</span><a href="https://github.com/errusch/saas-implementation">Project files by Eric Rusch</a></footer>
 </body></html>
